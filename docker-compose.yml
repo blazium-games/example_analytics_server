@@ -1,0 +1,22 @@
+services:
+  analytics-server:
+    build: .
+    ports:
+      - "8091:8091"
+    command:
+      - "-addr"
+      - "0.0.0.0:8091"
+      - "-data"
+      - "/data"
+    environment:
+      ANALYTICS_API_KEY: ${ANALYTICS_API_KEY:-}
+    volumes:
+      - analytics_store:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8091/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  analytics_store:

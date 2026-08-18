@@ -1,0 +1,6 @@
+analytics_store
+.git
+.env
+*.env
+*.exe
+README.md

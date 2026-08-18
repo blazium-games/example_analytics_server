@@ -1,0 +1,7 @@
+analytics_store/
+*.exe
+.env
+*.env
+.idea/
+.vs/
+tmp/
