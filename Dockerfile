@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.23-bookworm AS server
+FROM golang:1.26.12-bookworm AS server
 WORKDIR /src
 COPY go.mod ./
 COPY main.go ./
